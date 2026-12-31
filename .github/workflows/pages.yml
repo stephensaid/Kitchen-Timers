@@ -1,0 +1,49 @@
+name: Publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: publish
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Draw the icons and mockups if they are missing
+        run: |
+          if [ ! -f public/icons/icon-192.png ]; then
+            python3 mockups/generate.py
+            sudo apt-get update && sudo apt-get install -y fonts-roboto
+            npm install --no-save --no-package-lock playwright
+            npx playwright install --with-deps chromium
+            node scripts/render-images.mjs
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json public/icons mockups
+            git commit -m "Draw icons and mockups"
+            git push
+          fi
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  publish:
+    # Waits until Pages is switched on in the repository's settings
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.has_pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
