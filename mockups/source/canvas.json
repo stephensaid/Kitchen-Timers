@@ -1,0 +1,108 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-31T20:46:00Z"
+ },
+ "title": "Timers app mockups",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Active timers",
+   "is_interactive": true
+  },
+  "Start.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Start a timer",
+   "is_interactive": true
+  },
+  "OneExpired.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "One timer is up",
+   "is_interactive": true
+  },
+  "SeveralExpired.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Several timers are up",
+   "is_interactive": true
+  },
+  "Empty.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "No timers running",
+   "is_interactive": true
+  },
+  "Menu.dc.html": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Menu",
+   "is_interactive": true
+  },
+  "Maintain.dc.html": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Maintain timers",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 1410,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Settings",
+   "is_interactive": true
+  },
+  "Dark.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Active timers, dark mode",
+   "is_interactive": true
+  },
+  "DarkExpired.dc.html": {
+   "x": 1880,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "One timer is up, dark mode",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Start.dc.html",
+  "OneExpired.dc.html",
+  "SeveralExpired.dc.html",
+  "Empty.dc.html",
+  "Menu.dc.html",
+  "Maintain.dc.html",
+  "Settings.dc.html",
+  "Dark.dc.html",
+  "DarkExpired.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}
